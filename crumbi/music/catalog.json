@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "songs": []
+  "songs": [
+    {
+      "key": "zz-test",
+      "name": { "ko": "테스트곡", "en": "Test song" },
+      "desc": { "ko": "온라인 목록 시험", "en": "Online list test" },
+      "icon": "rainy-outline",
+      "files": { "15": "zz-test-15.m4a", "20": "zz-test-20.m4a", "30": "zz-test-30.m4a", "60": "zz-test-60.m4a" }
+    },
+    { "key": "calm", "name": "should be ignored", "files": {} },
+    { "key": "Bad Key!", "name": "ignored" }
+  ]
 }
