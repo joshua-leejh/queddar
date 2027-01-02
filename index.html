@@ -180,5 +180,21 @@
       <div class="copy">© 2026 Josh and Steve Co., Ltd. (QUEDDAR). All rights reserved.</div>
     </div>
   </footer>
+<script>
+// 휴대폰에서 영상을 재생하면 전체화면으로 (2027-01-02)
+(function(){
+  var phone = matchMedia('(max-width: 820px) and (pointer: coarse)').matches;
+  if (!phone) return;
+  document.querySelectorAll('.demos video').forEach(function(v){
+    v.addEventListener('play', function(){
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      try {
+        if (v.requestFullscreen) v.requestFullscreen().catch(function(){ if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      } catch(e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>
