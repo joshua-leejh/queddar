@@ -34,18 +34,17 @@
     .section-title{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:22px;text-align:center}
 
     .product{
-      display:flex;gap:24px;align-items:center;background:var(--card);
-      border:1px solid var(--line);border-radius:20px;padding:28px;max-width:640px;margin:0 auto;
+      background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;max-width:640px;margin:0 auto;
     }
-    .product img{width:88px;height:88px;flex-shrink:0}
-    .product h3{font-size:1.4rem;margin-bottom:6px}
+    .product-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+    .product-head img{width:64px;height:64px;flex-shrink:0;border-radius:14px}
+    .product .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:4px}
+    .product h3{font-size:1.4rem;line-height:1.2}
     .product p{color:var(--muted);font-size:.98rem;margin-bottom:10px}
-    .product .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
     .links a{margin-right:16px;font-size:.9rem;font-weight:600}
-    .product.top{align-items:flex-start}
     .demos{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .demos figure{margin:0}
-    .demos video{max-width:100%;width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#eef2f6;display:block}
+    .demos video{width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#eef2f6;display:block}
     .product .demos figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:6px}
     .product .demos-note{margin:8px 0 0;font-size:.78rem;color:var(--muted);text-align:center}
 
@@ -60,8 +59,8 @@
 
     @media (max-width:560px){
       .hero h1{font-size:2.2rem}
-      .product{flex-direction:column;text-align:center}
-      .product.top{align-items:center}
+      .product{padding:22px}
+      .demos{gap:10px}
       .links a{display:inline-block;margin:4px 8px}
     }
   </style>
@@ -92,28 +91,33 @@
       <div class="wrap">
         <div class="section-title">Our Products</div>
         <div class="product">
-          <img src="booktriever.png" alt="BookTriever icon" />
-          <div>
-            <span class="tag">🐕 BookTriever</span>
-            <h3>BookTriever</h3>
-            <p>Snap a photo of a receipt or a book cover, and BookTriever fetches the book straight into your library — no tedious manual entry. Manage your reading, track progress, and discover stats.</p>
-            <div class="links">
-              <a href="https://play.google.com/store/apps/details?id=com.booktriever.app" target="_blank" rel="noopener">▶ Get it on Google Play</a>
-              <a href="https://joshua-leejh.github.io/booktriever-legal/privacy.html">Privacy Policy</a>
+          <div class="product-head">
+            <img src="booktriever.png" alt="BookTriever icon" />
+            <div>
+              <span class="tag">🐕 BookTriever</span>
+              <h3>BookTriever</h3>
             </div>
           </div>
+          <p>Snap a photo of a receipt or a book cover, and BookTriever fetches the book straight into your library — no tedious manual entry. Manage your reading, track progress, and discover stats.</p>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=com.booktriever.app" target="_blank" rel="noopener">▶ Get it on Google Play</a>
+            <a href="https://joshua-leejh.github.io/booktriever-legal/privacy.html">Privacy Policy</a>
+          </div>
         </div>
-        <div class="product top" style="margin-top:20px">
-          <img src="crumbi.png" alt="Crumbi icon" />
-          <div>
-            <span class="tag">📍 Crumbi</span>
-            <h3>Crumbi</h3>
-            <p>Just take photos — Crumbi draws the route of your day on a clean map from the location already in your photos, and turns it into a 15–60 second vertical video with music. Works with past trips too, and everything stays on your phone.</p>
-            <div class="links">
-              <a href="https://play.google.com/store/apps/details?id=com.prjjoshua.crumb" target="_blank" rel="noopener">▶ Get it on Google Play</a>
-              <a href="https://joshua-leejh.github.io/crumbi-legal/privacy.html">Privacy Policy</a>
-              <a href="https://joshua-leejh.github.io/crumbi-legal/terms.html">Terms</a>
+        <div class="product" style="margin-top:20px">
+          <div class="product-head">
+            <img src="crumbi.png" alt="Crumbi icon" />
+            <div>
+              <span class="tag">📍 Crumbi</span>
+              <h3>Crumbi</h3>
             </div>
+          </div>
+          <p>Just take photos — Crumbi draws the route of your day on a clean map from the location already in your photos, and turns it into a 15–60 second vertical video with music. Works with past trips too, and everything stays on your phone.</p>
+          <div class="links">
+            <a href="https://play.google.com/store/apps/details?id=com.prjjoshua.crumb" target="_blank" rel="noopener">▶ Get it on Google Play</a>
+            <a href="https://joshua-leejh.github.io/crumbi-legal/privacy.html">Privacy Policy</a>
+            <a href="https://joshua-leejh.github.io/crumbi-legal/terms.html">Terms</a>
+          </div>
           <div class="demos">
             <figure>
               <video src="crumbi-la.mp4" poster="crumbi-la.jpg" controls playsinline preload="none" aria-label="Crumbi sample video: family trip to Los Angeles"></video>
@@ -125,7 +129,6 @@
             </figure>
           </div>
           <p class="demos-note">Sample videos made with Crumbi. People in the photos are AI-generated sample images.</p>
-          </div>
         </div>
       </div>
     </section>
